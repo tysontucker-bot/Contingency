@@ -12,6 +12,7 @@ A rogue-lite study game for BCBA concepts. Every concept is a boss that behaves 
 | `js/schedules.js` | Starting schedules (CRF, FR, VR, FI, VI) and their cumulative records |
 | `js/core.js` | Shared helpers, saved mastery progress, codex, screen switching |
 | `js/survive.js` | Survive mode: enemies, bosses, weapons, level-ups, drawing |
+| `js/battle.js` | Battle mode: army, shop, concept cards, synergies, auto combat |
 | `js/main.js` | Starts the game and runs the loop |
 
 ## Adding a chapter
@@ -28,6 +29,6 @@ The game is then at `https://<your-username>.github.io/Contingency/`.
 
 Mastery is saved in the browser. Any other game hosted under the same `github.io` address can read the same progress (key `contingency-prog`), so a separate Battle game would share it.
 
-## Planned
+## Battle mode
 
-- `js/battle.js`: auto-battler mode using earned concepts as cards, sharing the codex and mastery.
+Six rounds against generated armies of problem behaviors. Mastered concepts start in your hand; recruit others in the shop by answering their question (the card's name stays hidden until you do). Slot cards onto units; cards from the same group (Schedules, Consequences, Stimulus control, and so on) unlock bonuses. Each card's battle effect is in `EFF` in `js/battle.js`.

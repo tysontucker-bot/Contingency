@@ -32,7 +32,7 @@
       <div class="tally" id="tally"></div>
       <div class="row" id="focus" style="margin-top:6px"></div>
       <div class="codex" id="codex"></div>
-      <div class="row"><button class="btn" id="startBtn">Start run</button><span class="kbd">Survive 8:00. Move with WASD, arrows, or drag. You fire automatically.</span></div>
+      <div class="row"><button class="btn" id="startBtn">Survive</button><button class="btn" id="battleBtn">Battle</button><span class="kbd">Survive: an 8:00 run, move with WASD, arrows or drag. Battle: slot concept cards onto an army and watch it fight.</span></div>
       <div class="row" id="resetRow"><button class="btn ghost sm" id="resetBtn">Reset progress</button></div>
     </div>
   </div>
@@ -44,6 +44,20 @@
       <p class="lead">Your base attack follows the schedule you pick. Each graph is a cumulative record: the line climbs with every response, and each tick marks a reinforcer.</p>
       <div class="scheds" id="scheds"></div>
       <div class="row"><button class="btn ghost sm" id="schedBack">Back to codex</button><span class="kbd">Keys 1 to 5</span></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovBattle" hidden>
+    <div class="card wide">
+      <div class="meta"><span id="bRound">Round 1</span><span class="tco" id="bGold"></span></div>
+      <div class="syns" id="bSyn"></div>
+      <h3 class="sech">Your army</h3>
+      <div class="army" id="bArmy"></div>
+      <h3 class="sech">Hand <small class="kbd">Tap a card, then tap a slot. Tap a slotted card to take it back.</small></h3>
+      <div class="hand" id="bHand"></div>
+      <h3 class="sech">Shop <small class="kbd">Answer the card's question to recruit it.</small></h3>
+      <div class="hand" id="bShopCards"></div>
+      <div class="row"><button class="btn" id="bFight">Fight</button><button class="btn ghost sm" id="bReroll">Reroll shop · 1 gold</button><button class="btn ghost sm" id="bQuit">End battle</button></div>
     </div>
   </div>
 
@@ -88,6 +102,7 @@
 <script src="js/schedules.js"></script>
 <script src="js/core.js"></script>
 <script src="js/survive.js"></script>
+<script src="js/battle.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

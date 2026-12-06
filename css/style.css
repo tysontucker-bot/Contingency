@@ -85,3 +85,21 @@ body{background:var(--board);color:var(--chalk);font:16px/1.5 Nunito,system-ui,s
 @media(max-width:820px){.codex{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.opts,.codex{grid-template-columns:minmax(0,1fr)}.hud{font-size:19px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.syns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.syn{font-size:13px;border:2px dashed #cfc6b4;border-radius:8px;padding:4px 8px;background:#fff;color:var(--mute)}
+.syn.on{border-style:solid;border-color:#2e7d3a;color:var(--cardink);background:#eef8ee}
+.syn b{margin-right:4px;color:var(--cardink)}.syn i{font-style:normal;color:var(--mute)}
+.army{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.unit{border:2px solid var(--cardink);border-radius:10px;background:#fff;padding:8px}
+.u-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.u-top .ic{width:28px;height:28px;font-size:13px;border:2px solid var(--cardink)}
+.u-top small{color:var(--mute);font-size:12px;width:100%}
+.slots{display:grid;gap:6px;margin-top:6px}
+.slot{font:700 13px/1.2 Nunito,sans-serif;display:flex;gap:6px;align-items:center;min-height:40px;padding:6px 8px;border:2px dashed #b9b09e;border-radius:8px;background:#faf7ef;color:var(--mute);cursor:pointer;text-align:left}
+.slot.full{border-style:solid;border-color:var(--cardink);color:var(--cardink);background:#fff}.slot.ready{border-color:#3a7bd5;background:#eef4ff}
+.slot .ic{width:24px;height:24px;font-size:11px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.bcard{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px;border:2px solid var(--cardink);border-radius:10px;background:#fff;color:var(--cardink);cursor:pointer}
+.bcard.sel{box-shadow:0 0 0 3px #3a7bd5;background:#eef4ff}.bcard.shop{cursor:default}.bcard.missed{opacity:.5}
+.bc-top{display:flex;gap:8px;align-items:center}.bc-top .ic{width:28px;height:28px;font-size:12px}.bc-top small{color:var(--mute);font-weight:700}
+.bc-eff{font-size:13px;line-height:1.35}.bc-grp{font-size:12px;font-weight:800;color:#2e7d3a}
+.bcard .btn{margin-top:auto}.btn:disabled{opacity:.45;cursor:default}

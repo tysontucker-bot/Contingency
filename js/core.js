@@ -23,4 +23,4 @@ function codex(){const m=C.filter(c=>mastered(c.k)).length,learn=C.filter(c=>!ma
 let mode='intro',W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR}
 const rz=new ResizeObserver(resize);rz.observe(cv);resize();
-function show(id){['ovIntro','ovSched','ovQuiz','ovLevel','ovPause','ovEnd'].forEach(o=>$(o).hidden=o!==id)}
+function show(id){['ovIntro','ovSched','ovBattle','ovQuiz','ovLevel','ovPause','ovEnd'].forEach(o=>$(o).hidden=o!==id)}

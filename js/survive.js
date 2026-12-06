@@ -56,13 +56,13 @@ function openSched(){mode='sched';$('scheds').innerHTML=SCHED.map((x,i)=>`<butto
 $('scheds').addEventListener('click',e=>{const b=e.target.closest('.sch');if(!b)return;sched=b.dataset.k;try{localStorage.setItem('contingency-sched',sched)}catch(er){}startRun()});
 $('schedBack').onclick=()=>{mode='intro';show('ovIntro')};
 $('focus').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;focus=b.dataset.f;try{localStorage.setItem('contingency-focus',focus)}catch(er){}codex()});
-$('againBtn').onclick=()=>{mode='intro';codex();reset(true);show('ovIntro')};
+$('againBtn').onclick=()=>{mode='intro';game='survive';codex();reset(true);show('ovIntro')};
 function restoreReset(){$('resetRow').innerHTML='<button class="btn ghost sm" id="resetBtn">Reset progress</button>';bindReset()}
 function bindReset(){$('resetBtn').onclick=()=>{$('resetRow').innerHTML='<span class="confirm">Erase all mastery progress?</span><button class="btn sm" id="rYes">Erase</button><button class="btn ghost sm" id="rNo">Keep</button>';$('rYes').onclick=()=>{prog={};save();restoreReset();codex()};$('rNo').onclick=restoreReset}}
 
 /* ---------- questions ---------- */
 function ask(kind,k,v,onDone,head){mode='quiz';answered=false;const c=CK[k];curQ={kind,k,v,opts:shuffle(v.a),onDone};
- $('qNum').textContent=kind==='boss'?'Boss defeated':'Level-up check';$('qTco').textContent='TCO ?';
+ $('qNum').textContent=kind==='boss'?'Boss defeated':kind==='shop'?'Recruit a card':'Level-up check';$('qTco').textContent='TCO ?';
  $('qHead').innerHTML=`<div class="ic" style="background:#d8d0c0">?</div><div><b style="font-size:18px">???</b><p>${esc(head)}</p></div>`;
  $('qText').textContent=v.q;$('qOpts').innerHTML=curQ.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="n">${i+1}</span>${esc(o)}</button>`).join('');
  $('qFb').hidden=true;$('qNextRow').hidden=true;show('ovQuiz')}
@@ -71,7 +71,7 @@ $('qOpts').addEventListener('click',e=>{const bt=e.target.closest('.opt');if(!bt
  stats.q++;if(ok)stats.right++;const msg=q.onDone(ok);const c=CK[q.k];
  $('qTco').textContent=c.tco;$('qHead').innerHTML=`<div class="ic" style="background:${c.col}">${c.ic}</div><div><b style="font-size:18px">${esc(c.name)}</b><p>${esc(q.kind==='boss'?'Why the boss acted that way: '+c.why:c.why)}</p></div>`;
  $('qFb').innerHTML=`<strong>${ok?'Correct.':'Not quite.'} ${esc(msg)}</strong>${esc(q.v.ex)}`;$('qFb').hidden=false;$('qNextRow').hidden=false;$('qNext').focus()});
-$('qNext').onclick=()=>{const k=curQ.kind;curQ.after&&curQ.after();if(k==='level')return;mode='play';show(null);checkLevel()};
+$('qNext').onclick=()=>{const k=curQ.kind;curQ.after&&curQ.after();if(k==='level'||k==='shop')return;mode='play';show(null);checkLevel()};
 
 function bossDefeated(e){stats.bosses++;const c=CK[e.k],p=P0(e.k),had=lv[e.k]>0;const v=c.q[(e.tries+(p.seen%2))%c.q.length];
  ask('boss',e.k,v,ok=>{p.seen++;if(ok){p.right++;p.s++;if(!unlockedRun.includes(e.k))unlockedRun.push(e.k);missedRun=missedRun.filter(k=>k!==e.k);gainLv(e.k);recalc();renderBuffs();save();
