@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contingency</title>
+<meta name="theme-color" content="#1f3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div class="hud" id="hud" hidden>
+    <span class="hearts" id="hearts"></span>
+    <b id="timer">0:00</b>
+    <b id="lvl">Lv 1</b>
+    <div class="xp"><i id="xpbar"></i></div>
+    <b id="kills">0</b>
+    <button id="pauseBtn" aria-label="Pause">II</button>
+  </div>
+  <div class="bossbar" id="bossbar" hidden></div>
+  <div class="bufbar" id="bufbar" hidden></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="ovIntro">
+    <div class="card wide">
+      <div class="meta"><span>Concept codex</span><span class="tco">TCO 6th ed.</span></div>
+      <h1>Contingency</h1>
+      <p class="lead">Pick a focus, then start. Every concept is a boss that behaves like the idea it stands for. Beat it, answer its question, and it becomes your weapon for the rest of the run. Answer a concept right on 3 runs in a row and you start every run with it.</p>
+      <div class="tally" id="tally"></div>
+      <div class="row" id="focus" style="margin-top:6px"></div>
+      <div class="codex" id="codex"></div>
+      <div class="row"><button class="btn" id="startBtn">Start run</button><span class="kbd">Survive 8:00. Move with WASD, arrows, or drag. You fire automatically.</span></div>
+      <div class="row" id="resetRow"><button class="btn ghost sm" id="resetBtn">Reset progress</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovSched" hidden>
+    <div class="card wide">
+      <div class="meta"><span>Starting schedule</span><span class="tco">B.5</span></div>
+      <h2>How will your chalk fire?</h2>
+      <p class="lead">Your base attack follows the schedule you pick. Each graph is a cumulative record: the line climbs with every response, and each tick marks a reinforcer.</p>
+      <div class="scheds" id="scheds"></div>
+      <div class="row"><button class="btn ghost sm" id="schedBack">Back to codex</button><span class="kbd">Keys 1 to 5</span></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovQuiz" hidden>
+    <div class="card">
+      <div class="meta"><span id="qNum"></span><span class="tco" id="qTco"></span></div>
+      <div class="unlock" id="qHead"></div>
+      <p class="q" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb" hidden></div>
+      <div class="row" id="qNextRow" hidden><button class="btn" id="qNext">Continue</button><span class="kbd">Enter</span></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovLevel" hidden>
+    <div class="card">
+      <div class="meta"><span id="lvNote"></span><span class="tco" id="lvTag">Lv 2</span></div>
+      <h2>Pick one</h2>
+      <div class="picks" id="picks"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovPause" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <div class="codex" id="pauseList"></div>
+      <div class="row"><button class="btn" id="resumeBtn">Resume</button><button class="btn ghost" id="quitBtn">End run</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovEnd" hidden>
+    <div class="card wide">
+      <div class="meta"><span>Session data</span><span class="tco" id="endTag"></span></div>
+      <h2 id="endTitle"></h2>
+      <div class="stats" id="endStats"></div>
+      <div id="endMissed"></div>
+      <div class="row"><button class="btn" id="againBtn">Back to codex</button></div>
+    </div>
+  </div>
+</div>
+<script src="js/concepts.js"></script>
+<script src="js/schedules.js"></script>
+<script src="js/core.js"></script>
+<script src="js/survive.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
